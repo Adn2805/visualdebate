@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: visualdebate-config
+data:
+  INGESTION_URL: "http://ingestion-service:8000"
+  CLAIMCHECK_URL: "http://claimcheck-service:8001"
+  NLU_URL: "http://nlu-service:8002"
+  FACTCHECK_URL: "http://factcheck-service:8003"
+  GENAI_URL: "http://genai-service:8004"
+  SCORING_URL: "http://scoring-service:8005"
+  GATEWAY_URL: "http://gateway-service:8080"

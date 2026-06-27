@@ -1,0 +1,26 @@
+# Core ML & Deep Learning
+torch
+transformers
+sentence-transformers
+
+# Transcription & Audio/Video Utilities
+yt-dlp
+youtube-transcript-api
+faster-whisper
+
+# Vector Database & LLM Inference
+faiss-cpu
+llama-cpp-python
+
+# API & Web Framework
+fastapi
+uvicorn
+
+# Frontend
+streamlit
+
+# Data Processing & Statistical Analysis
+numpy
+pandas
+scipy
+matplotlib

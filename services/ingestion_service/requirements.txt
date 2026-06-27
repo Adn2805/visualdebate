@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+yt-dlp
+youtube-transcript-api
+faster-whisper
+pydantic
+python-multipart
+langdetect

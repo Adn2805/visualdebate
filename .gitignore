@@ -1,0 +1,41 @@
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Model Weights & Data
+# Note: Re-download these models as documented in README; do not commit large binary weights
+/models/
+/services/*/models/
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

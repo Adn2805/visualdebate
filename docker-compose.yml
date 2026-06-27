@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  ingestion:
+    build: ./services/ingestion_service
+    ports: ["8000:8000"]
+    volumes:
+      - ./models/whisper:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      retries: 3
+
+  claimcheck:
+    build: ./services/claimcheck_service
+    ports: ["8001:8001"]
+    volumes:
+      - ./services/claimcheck_service/models:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+
+  nlu:
+    build: ./services/nlu_service
+    ports: ["8002:8002"]
+    volumes:
+      - ./services/nlu_service/models:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+
+  factcheck:
+    build: ./services/factcheck_service
+    ports: ["8003:8003"]
+    env_file:
+      - .env
+    volumes:
+      - ./models/sentence_transformers:/root/.cache/torch/sentence_transformers
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+
+  genai:
+    build: ./services/genai_service
+    ports: ["8004:8004"]
+    volumes:
+      - ./services/genai_service/models:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+
+  scoring:
+    build: ./services/scoring_service
+    ports: ["8005:8005"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+
+  gateway:
+    build: ./services/gateway
+    ports: ["8080:8080"]
+    environment:
+      - INGESTION_URL=http://ingestion:8000
+      - CLAIMCHECK_URL=http://claimcheck:8001
+      - NLU_URL=http://nlu:8002
+      - FACTCHECK_URL=http://factcheck:8003
+      - GENAI_URL=http://genai:8004
+      - SCORING_URL=http://scoring:8005
+    depends_on:
+      - ingestion
+      - claimcheck
+      - nlu
+      - factcheck
+      - genai
+      - scoring
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+
+  frontend:
+    build: ./frontend
+    ports: ["8501:8501"]
+    environment:
+      - GATEWAY_URL=http://gateway:8080
+    depends_on:
+      - gateway
